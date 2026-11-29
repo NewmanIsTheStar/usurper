@@ -3,49 +3,23 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
-
- // be cautious what you include here lwip and fcntl have some important conflicts related to BSD / sockets
-// #include <stdio.h>
-// #include <stdlib.h>
-//#include <sys/mman.h>
-// #include <fcntl.h>
-// #include <unistd.h>
-// #include <string.h>
-// #include <lwip/arch.h>
-#include "lwip/sockets.h"
-// #include "picofs.h"
-// #include "config.h"
-// #include "system_config.h"
-#include "application_config.h"
-
-
-// #include <sys/stat.h>
-// #include "pico/cyw43_arch.h"
-// #include "pico/stdlib.h"
-// #include "pico/flash.h"
-// #include <hardware/flash.h>
-
-// #include "FreeRTOS.h"
-// #include "FreeRTOSConfig.h"
-// #include "task.h"
-
-// #include "config.h"
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdbool.h>
 #include "pluto.h"
-// #include "utility.h"
-
-
-// #include "picofs.h"
-// #include "system_config.h"
 #include "config.h"
+#include "application_config.h"
 
 //#define DISABLE_CONFIG_UPGRADE
 
 APP_CONFIG_T *cfg = NULL;
 
-// system configuration conversion functions
+// application configuration conversion functions
 void appcfg_blank_to_v1(void *previous_config);
 
-// table of conversion functions -- these are run sequentially from the starting version to convert to the latest version
+// table of conversion functions -- these are run sequentially to convert to the latest version
+// example: known versions are 1,2,3,4,5 and at start up the software finds version 2 then it will run conversions v2_to_v3, v3_to_v4 and v4_to_v5
 CONFIG_CONVERSION_T appcfg_info[] =
 {
     {1,      sizeof(APP_CONFIG_T),  offsetof(APP_CONFIG_T, version),   offsetof(APP_CONFIG_T, crc),   &appcfg_blank_to_v1},                 
