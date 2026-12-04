@@ -3,7 +3,7 @@
 
 <head>
     <title>Orientation Detection</title>
-    <link rel="icon" type="image/x-icon" href="/pluto.ico">    
+    <link rel="icon" type="image/x-icon" href="/sprinkler.ico">    
 </head>
 
 <body onload="load_page();"></body>
@@ -11,10 +11,10 @@
 <script>
     function load_page() {
         if(screen.availHeight > screen.availWidth){
-            window.location = "/hw_portrait.shtml"; 
+            window.location = "/portrait.shtml"; 
         }
         else {
-            window.location = "/hw_landscape.shtml";
+            window.location = "<!--#calpge-->";
         }
     }
 </script>

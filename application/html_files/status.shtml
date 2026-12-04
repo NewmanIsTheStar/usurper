@@ -39,12 +39,6 @@ body {
   font-size: 28px; /* Increased text to enable scrolling */
   input[type='text'] { font-size: 28px; }
   padding: 0px 10px;
-  th, td {
-    padding-top: 2px;
-    padding-bottom: 2px;
-    padding-left: 2px;
-    padding-right: 50px;
-  }
 }
 
 @media screen and (max-height: 450px) {
@@ -57,25 +51,69 @@ body {
 
   <div class="sidenav">
     <a href="/network.shtml">Network</a>   
-    <a href="/time.shtml">Time</a>     
-    <a href="/syslog.shtml">Syslog</a>  
-    <a href="/mqtt.shtml">MQTT</a>   
-    <a href="/units.shtml">Foibles</a> 
-    <a href="/gpio_defaults.shtml">GPIO</a>       
-    <a href="/software_load.shtml">Upgrade</a>        
-    <a href="/status.shtml">Status</a>
-    <a href="/index.shtml">&#8629</a>     
+    <a href="/time.shtml">Time</a>
+    <a href="<!--#rpage-->">Relay</a>
+    <a href="/weather.shtml">Weather</a>
+    <a href="/moodlight.shtml">Moodlight</a>     
+    <a href="/addressable_led.shtml">LED strip</a>
+    <a href="/syslog.shtml">Syslog</a>
+    <a href="/mqtt.shtml">MQTT</a>       
+    <a href="/units.shtml">Foibles</a>     
+    <a href="/status.shtml">Status</a>   
+    <p><a href="/index.shtml">&#8629</a></p>    
   </div>
 
 <div class="main">
   <h2>Status</h2>  
   <table>
     <tr>
-      <td font-weight: bold; colspan="2"><!--#status--></td>
+      <td colspan="2"><!--#status--></td>
     </tr>
     <tr>
       <td colspan="2">&nbsp;</td> 
-    </tr>          
+    </tr>     
+    <tr>
+      <td>Local Time</td>
+      <td><!--#ltme--></td>
+    </tr>
+    <tr>
+      <td>Last Completed</td>
+      <td><!--#cmplte--></td>
+    </tr>     
+    <tr>
+      <td>Skipped or Aborted</td>
+      <td><!--#usurped--></td>
+    </tr>    
+    <tr>
+      <td colspan="2">&nbsp;</td> 
+    </tr>    
+    <tr>
+      <td>Temperature</td>
+      <td><!--#temp--> &deg;<!--#tmpu--></td>      
+    </tr>
+    <tr>
+      <td>Rain today</td>
+      <td><!--#rain--> <!--#dstu--></td>
+    </tr>
+    <tr>
+      <td>Rain last 7 days</td>
+      <td><!--#lstsvn--> <!--#dstu--></td>
+    </tr>    
+    <tr>
+      <td>Soil Moisture</td>
+      <td><!--#soilm1--> %</td>
+    </tr>  
+    <tr>
+      <td>Wind Speed</td>
+      <td><!--#wind--> <!--#spdu--></td>
+    </tr> 
+    <tr>
+      <td>Last Ecowitt response&nbsp;</td>
+      <td><!--#lstpck--></td>
+    </tr>     
+    <tr>
+      <td colspan="2">&nbsp;</td> 
+    </tr>             
     <tr>
       <td>Network Time</td>
       <td><!--#time--></td>
@@ -83,11 +121,14 @@ body {
     <tr>
       <td>Last reboot</td>
       <td><!--#dogtme--></td>
-    </tr>
+    </tr> 
     <tr>
-      <td>Up time</td>
+      <td>Up time:</td>
       <td><!--#uptme--></td>
-    </tr>         
+    </tr>     
+    <tr>
+      <td colspan="2">&nbsp;</td> 
+    </tr>          
     <tr>
       <td>Version</td>
       <td><!--#ghsh--></td>

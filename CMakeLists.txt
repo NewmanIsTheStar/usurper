@@ -59,7 +59,7 @@ unset(picotool_DIR CACHE)
 # Initialize sdk for entire project
 set(SKIP_PICO_MALLOC 1)
 include("${PICO_SDK_PATH}/pico_sdk_init.cmake")
-project(pluto_hello_world C CXX ASM)                  # <=== project name must be explicitly set here
+project(usurper C CXX ASM)                  # <=== project name must be explicitly set here
 pico_sdk_init()
 
 # Create "generated" directory
@@ -77,6 +77,7 @@ add_subdirectory(application)
 # Application Name
 target_compile_definitions(${PROJECT_NAME} PRIVATE APP_NAME="${PROJECT_NAME}")
 target_compile_definitions(${PROJECT_NAME} PRIVATE INCORPORATE_TLS)
+target_compile_definitions(${PROJECT_NAME} PRIVATE USURPER)
 
 # Metadata to be stored in output files (.elf, .uf2, .bin)
 pico_set_program_name(${PROJECT_NAME} "${PROJECT_NAME}")
