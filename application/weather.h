@@ -16,6 +16,7 @@ int receive_weather_info_from_ecowitt(unsigned char *rx_bytes, int rx_len);
 int invalidate_weather_variables(void);
 void set_irrigation_relay_test_zone(int zone, int duration_sec);
 int get_irrigation_relay_test_zone(void);
+void sanitize_irrigation_relay_gpio_set(void);
 
 /* ecowitt command message format
     Fixed header, CMD, SIZE, DATA1, DATA2, … , DATAn, CHECKSUM

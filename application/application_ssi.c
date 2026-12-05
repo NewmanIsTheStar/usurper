@@ -384,7 +384,14 @@ u16_t application_ssi_handler(int iIndex, char *pcInsert, int iInsertLen, void *
         break; 
         case SSI_gpio: //gpio
         {
-            printed = snprintf(pcInsert, iInsertLen, "%d", cfg->gpio_number);
+            if (gpio_valid(cfg->gpio_number))
+            {
+                printed = snprintf(pcInsert, iInsertLen, "%d", cfg->gpio_number);
+            }
+            else
+            {
+                printed = snprintf(pcInsert, iInsertLen, "-");
+            }
         }               
         break;   
         case SSI_lpat: //lpat
@@ -399,7 +406,14 @@ u16_t application_ssi_handler(int iIndex, char *pcInsert, int iInsertLen, void *
         break;     
         case SSI_lpin: //lpin
         {
-            printed = snprintf(pcInsert, iInsertLen, "%d", cfg->led_pin);
+            if (gpio_valid(cfg->led_pin))
+            {
+                printed = snprintf(pcInsert, iInsertLen, "%d", cfg->led_pin);
+            }
+            else
+            {
+                printed = snprintf(pcInsert, iInsertLen, "-");
+            }            
         }               
         break;                                      
         case SSI_lrgbw: //lrgbw
@@ -944,8 +958,15 @@ u16_t application_ssi_handler(int iIndex, char *pcInsert, int iInsertLen, void *
         case SSI_z6gpio:
         case SSI_z7gpio:
         case SSI_z8gpio:
-        {     
-            printed = snprintf(pcInsert, iInsertLen, "%d", cfg->zone_gpio[(iIndex-SSI_z1gpio)%8]);             
+        { 
+            if (gpio_valid(cfg->zone_gpio[(iIndex-SSI_z1gpio)]))
+            {    
+                printed = snprintf(pcInsert, iInsertLen, "%d", cfg->zone_gpio[(iIndex-SSI_z1gpio)%8]);
+            }
+            else
+            {
+                printed = snprintf(pcInsert, iInsertLen, "-");
+            }
         }
         break;
         case SSI_z1viz:

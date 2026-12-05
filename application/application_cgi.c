@@ -512,6 +512,7 @@ const char * cgi_led_handler(int iIndex, int iNumParams, char *pcParam[], char *
     int i = 0;
     char *param = NULL;
     char *value = NULL;
+    int new_gpio = -1;
 
     cfg->use_led_strip_to_indicate_irrigation_status = 0;   
     cfg->led_rgbw = 0;   
@@ -545,7 +546,19 @@ const char * cgi_led_handler(int iIndex, int iNumParams, char *pcParam[], char *
 
             if (strcasecmp("lpin", param) == 0)
             {
-                sscanf(value, "%d", &cfg->led_pin);             
+                sscanf(value, "%d", &cfg->led_pin);  
+                
+                if (!extract_int_from_string(value, &new_gpio))
+                {
+                    if (gpio_valid(new_gpio))
+                    { 
+                        cfg->led_pin = new_gpio; 
+                    }
+                    else
+                    {
+                        cfg->led_pin = -1;
+                    } 
+                }                  
             }
 
             if (strcasecmp("lrgbw", param) == 0)
@@ -1016,6 +1029,7 @@ const char * cgi_relay_handler(int iIndex, int iNumParams, char *pcParam[], char
     int new_gpio = 0;
     int gpio_zone = -1;  
     int new_zone_max = 0;
+    bool relay_gpio_altered = false;
        
     //dump_parameters(iIndex, iNumParams, pcParam, pcValue);
  
@@ -1043,12 +1057,14 @@ const char * cgi_relay_handler(int iIndex, int iNumParams, char *pcParam[], char
 
             if (strcasecmp("gpio", param) == 0)
             {
-                new_gpio = atoi(value);
-                if (!initialize_relay_gpio(new_gpio))
+                if (!extract_int_from_string(value, &new_gpio))
                 {
-                    gpio_put(new_gpio, cfg->relay_normally_open?0:1); 
-                    cfg->gpio_number = new_gpio; 
-                }                                
+                    if (!initialize_relay_gpio(new_gpio))
+                    {
+                        gpio_put(new_gpio, cfg->relay_normally_open?0:1); 
+                        cfg->gpio_number = new_gpio; 
+                    } 
+                }                               
             } 
 
             sscanf(param, "z%dgpio", &gpio_zone);
@@ -1057,7 +1073,21 @@ const char * cgi_relay_handler(int iIndex, int iNumParams, char *pcParam[], char
                 // adjust to zero base
                 gpio_zone--;
 
-                sscanf(value, "%d", &cfg->zone_gpio[gpio_zone]);  
+                //sscanf(value, "%d", &cfg->zone_gpio[gpio_zone]);
+
+                if (!extract_int_from_string(value, &new_gpio))
+                {
+                    if (gpio_valid(new_gpio))
+                    { 
+                        cfg->zone_gpio[gpio_zone] = new_gpio; 
+                    }
+                    else
+                    {
+                       cfg->zone_gpio[gpio_zone] = -1;
+                    }
+                    
+                    relay_gpio_altered = true;
+                }                
             }   
 
             if (strcasecmp("zmax", param) == 0)
@@ -1067,6 +1097,9 @@ const char * cgi_relay_handler(int iIndex, int iNumParams, char *pcParam[], char
                 if ((new_zone_max > 0) && (new_zone_max <= 8))
                 {
                     cfg->zone_max = new_zone_max;
+
+                    //sanitize_irrigation_relay_gpio_set();
+                    relay_gpio_altered = true; 
                 }                           
             }
 
@@ -1116,6 +1149,11 @@ const char * cgi_relay_handler(int iIndex, int iNumParams, char *pcParam[], char
     if (sys->personality == SPRINKLER_CONTROLLER)
     {
         cfg->relay_normally_open = 1;
+    }
+
+    if (relay_gpio_altered)
+    {
+        sanitize_irrigation_relay_gpio_set();
     }
 
     config_changed();

@@ -182,9 +182,10 @@ void weather_task(void *params)
     printf("weather_task started\n");
 
     if ((sys->personality == SPRINKLER_USURPER) || (sys->personality == SPRINKLER_CONTROLLER))
-    {
+    {        
         // initialize irigation relay gpio pins
-        for (zone = 0; zone < 16; zone++)
+        sanitize_irrigation_relay_gpio_set();
+        for (zone = 0; zone < cfg->zone_max; zone++)
         {
             if (gpio_valid(cfg->zone_gpio[zone]))
             {
@@ -1339,7 +1340,7 @@ void irrigation_relay_override(void)
     {
         // make local copy to avoid corruption by another task TODO: proper intertask communication
         zone = test_zone;
-        CLIP(zone, 0, cfg->zone_max);
+        CLIP(zone, 0, cfg->zone_max-1);
 
         if (zone < cfg->zone_max)
         {
@@ -1450,4 +1451,43 @@ void set_irrigation_relay_test_zone(int zone, int duration_sec)
 int get_irrigation_relay_test_zone(void)
 {
     return(test_zone);
+}
+
+//bool gpio_conflict(int *gpio_list, int len)
+
+/*!
+ * \brief Set irrigation test zone
+ * 
+ * \return nothing
+ */
+void sanitize_irrigation_relay_gpio_set(void)
+{
+    int zone;
+    int new_gpio_set[16];
+
+    CLIP(cfg->zone_max, 0, 15);
+
+    // empty new set
+    memset(new_gpio_set, -1, sizeof(new_gpio_set));
+
+    // incrementally add gpio settings from the config to the new set
+    for(zone=0; zone < cfg->zone_max; zone++)
+    {
+        new_gpio_set[zone] = cfg->zone_gpio[zone];
+
+        // test for a conflict due to the most recently added gpio
+        if (gpio_conflict(new_gpio_set, zone+1))
+        {
+            // conflict occured change the gpio to invalid
+            new_gpio_set[zone] = -1;
+        }
+    }
+
+    // copy the sanitized list of gpios into the configuration
+    for(zone=0; zone < cfg->zone_max; zone++)
+    {
+        cfg->zone_gpio[zone] = new_gpio_set[zone];
+    }
+
+    return;
 }

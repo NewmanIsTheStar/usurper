@@ -20,7 +20,9 @@ WORKER_TASK_T worker_tasks[] =
   //  function            name                    stack   priority            
     //  function        name                    stack   priority        
     {   weather_task,   "Weather Task",         1024,   1},
-    {   led_strip_task, "LED Strip Task",       1024,   1},  
+    //{   led_strip_task, "LED Strip Task",       1024,   1},  
+    // {   led_render_task,          "LED Render Task",      1024,   1},  
+    // {   led_animation_task,       "LED Animation Task",   1024,   1},      
     {   message_task,   "Message Task",         1024,   1},  
     {   mqtt_task,      "MQTT Task",            8096,   1},     
 
