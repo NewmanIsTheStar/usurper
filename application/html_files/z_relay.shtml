@@ -60,8 +60,6 @@ body {
 <div class="main">
 
   <h2>Relay Settings</h2>  
-    <label for="wind">Normally Open contacts only</label>
-    <a href="/z_relay_no.shtml" style="text-decoration:none"> <small>   Why?</small></a> <br><br> 
   <table>
       <form action="/cgi_relay.shtml">
           <tr>

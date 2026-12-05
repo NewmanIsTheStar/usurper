@@ -51,6 +51,7 @@ static uint32_t grbw_dma_buf[MAX_LEDS];
 static PIO  led_pio;
 static uint led_sm;
 static uint led_dma_chan;
+static TickType_t render_task_period = pdMS_TO_TICKS(13);
 
 // --- Public API for Producer / UI / Network Tasks ---
 
@@ -197,8 +198,8 @@ void led_render_task(void *params)
     // remember the active number of LEDS
     active_led_count = cfg->led_number;
 
-    // 13 ms period (~76.9 Hz) leaves ~1.0 ms reset latch after the 12.0 ms RGBW transfer
-    const TickType_t xPeriod = pdMS_TO_TICKS(13);
+    // // 13 ms period (~76.9 Hz) leaves ~1.0 ms reset latch after the 12.0 ms RGBW transfer
+    // const TickType_t xPeriod = pdMS_TO_TICKS(13);
     TickType_t xLastWakeTime = xTaskGetTickCount();
 
     for (;;) 
@@ -226,6 +227,20 @@ void led_render_task(void *params)
         }
 
         watchdog_pulse((int *)params);
-        vTaskDelayUntil(&xLastWakeTime, xPeriod);
+        vTaskDelayUntil(&xLastWakeTime, render_task_period);
+    }
+}
+
+void set_render_task_period(bool blank)
+{
+    if (blank) 
+    {
+        // use long period since LEDs are off
+        render_task_period = pdMS_TO_TICKS(1000);
+    }
+    else
+    {
+        // use regular task delay to achieve approx 80 Hz and service 300 LEDs
+        render_task_period = pdMS_TO_TICKS(13);
     }
 }

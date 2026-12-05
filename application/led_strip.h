@@ -26,7 +26,9 @@ void set_led_speed_local(int speed);
 const char *get_pattern_name(int pattern);
 
 void led_animation_task(void *params);
+void set_animation_task_delay(bool blank);
 void led_render_task(void *params);
+void set_render_task_period(bool blank);
 
 void led_set_master_brightness(uint8_t brightness);
 void led_set_white_balance(uint8_t r_gain, uint8_t g_gain, uint8_t b_gain, uint8_t w_gain); 

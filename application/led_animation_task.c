@@ -31,7 +31,7 @@ const struct {
     animation pat;
     const char *name;
 } pattern_table[] = {
-        {animation_blank,   "Blank"},    
+        {animation_blank,   "Blank"},    // must be first
         {animation_snakes,  "Snakes"},
         {animation_scan,    "Scan"},
         {animation_police,  "Police"},
@@ -46,12 +46,27 @@ static int live_pattern = -1;
 static int live_speed = -1;
 static DOUBLE_BUF_INT local_pattern;
 static DOUBLE_BUF_INT local_speed;
+static TickType_t animation_task_delay = pdMS_TO_TICKS(16);
 
+void set_animation_task_delay(bool blank)
+{
+    if (blank) 
+    {
+        // use long task delay since LEDs are off
+        animation_task_delay = pdMS_TO_TICKS(1000);
+    }
+    else
+    {
+        // use regular task delay for other animations
+        animation_task_delay = pdMS_TO_TICKS(16);
+    }
+}
 
 void led_animation_task(void *params)
 {
     int test = 0;
     rgbw_t *buf;
+    int new_pattern = -1;
 
     // warm up cool-white SK6812 strips by slightly trimming Blue and White
     led_set_white_balance(255, 240, 210, 235);
@@ -64,9 +79,18 @@ void led_animation_task(void *params)
     for (;;) 
     {
         // determine live pattern
-        live_pattern = get_double_buf_integer(&local_pattern, 0);
-        CLIP(live_pattern, 0, count_of(pattern_table)-1);
-        set_led_pattern_local(live_pattern); 
+        new_pattern = get_double_buf_integer(&local_pattern, 0);
+        if (new_pattern != live_pattern)
+        {
+            CLIP(new_pattern, 0, count_of(pattern_table)-1);
+            live_pattern = new_pattern;
+            set_led_pattern_local(live_pattern);
+            
+            // adjust how frequently led tasks run (we run less often if leds are blank)
+            set_animation_task_delay(live_pattern?false:true);
+            set_render_task_period(live_pattern?false:true);
+        }
+
 
         // determine live transistion delay
         live_speed = get_double_buf_integer(&local_speed, 0);
@@ -85,7 +109,7 @@ void led_animation_task(void *params)
 
         // delay until next frame needs to be generated
         // note: animation rate is decoupled from render rate
-        vTaskDelay(pdMS_TO_TICKS(16));
+        vTaskDelay(animation_task_delay);
     }
 }
 
