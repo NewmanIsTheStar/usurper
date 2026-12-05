@@ -74,7 +74,7 @@ void led_animation_task(void *params)
 
     set_led_pattern_local(cfg->led_pattern); 
     set_led_speed_local(cfg->led_speed);    
-    sprintf(sys_web.status_message, "Default LED pattern"); 
+    // sprintf(sys_web.status_message, "Default LED pattern"); 
 
     for (;;) 
     {

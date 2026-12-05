@@ -64,12 +64,7 @@ void appcfg_blank_to_v1(void *previous_config)
         cfg->rain_week_threshold = 50; 
         cfg->rain_day_threshold = 10; 
         cfg->relay_normally_open = false; 
-        cfg->gpio_number = 3;        
-        for (j=0; j < 16; j++)
-        {
-            cfg->zone_gpio[j] = -1;
-        }
-        cfg->zone_gpio[0] = cfg->gpio_number;
+        cfg->gpio_number = -1;        
         cfg->led_pattern = 0; 
         cfg->led_speed = 100; 
         cfg->led_number = 0; 
@@ -92,7 +87,7 @@ void appcfg_blank_to_v1(void *previous_config)
         cfg->govee_sustain_duration = 0; 
         memset(cfg->soil_moisture_threshold, 0, sizeof(cfg->soil_moisture_threshold)); 
         cfg->zone_max = 1; 
-        memset(cfg->zone_gpio, 0, sizeof(cfg->zone_gpio)); 
+        memset(cfg->zone_gpio, -1, sizeof(cfg->zone_gpio)); 
         memset(cfg->zone_name, 0, sizeof(cfg->zone_name)); 
         memset(cfg->zone_enable, 0, sizeof(cfg->zone_enable)); 
         memset(cfg->zone_duration, 0, sizeof(cfg->zone_duration)); 

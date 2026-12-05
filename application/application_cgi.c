@@ -422,77 +422,77 @@ const char * cgi_dec_minute_handler(int iIndex, int iNumParams, char *pcParam[],
  * 
  * \return nothing
  */
-// const char * cgi_ecowitt_handler(int iIndex, int iNumParams, char *pcParam[], char *pcValue[], WEB_SESSION_STATE_T *connection_state)
-// {
-//     int i = 0;
-//     char *param = NULL;
-//     char *value = NULL; 
+const char * cgi_ecowitt_handler(int iIndex, int iNumParams, char *pcParam[], char *pcValue[], WEB_SESSION_STATE_T *connection_state)
+{
+    int i = 0;
+    char *param = NULL;
+    char *value = NULL; 
 
-//     // despicable but necessary as we only receive parameter when checked
-//     cfg->weather_station_enable = 0;
+    // despicable but necessary as we only receive parameter when checked
+    cfg->weather_station_enable = 0;
        
-//     //dump_parameters(iIndex, iNumParams, pcParam, pcValue);
+    //dump_parameters(iIndex, iNumParams, pcParam, pcValue);
  
-//     i = 0;
-//     while (i < iNumParams)
-//     {
-//         param = pcParam[i];
-//         value = pcValue[i];
+    i = 0;
+    while (i < iNumParams)
+    {
+        param = pcParam[i];
+        value = pcValue[i];
 
-//         if (param && value)
-//         {
-//             //printf("Parameter: %s has Value: %s\n", param, value);
+        if (param && value)
+        {
+            //printf("Parameter: %s has Value: %s\n", param, value);
 
-//             if (strcasecmp("wse", param) == 0)
-//             {
-//                 if (value[0])
-//                 {
-//                     cfg->weather_station_enable = 1;
-//                 } 
-//                 else
-//                 {
-//                     cfg->weather_station_enable = 0;  // should never happen
-//                 }                             
-//             } 
+            if (strcasecmp("wse", param) == 0)
+            {
+                if (value[0])
+                {
+                    cfg->weather_station_enable = 1;
+                } 
+                else
+                {
+                    cfg->weather_station_enable = 0;  // should never happen
+                }                             
+            } 
 
-//             if (strcasecmp("ecoip", param) == 0)
-//             {
-//                 STRNCPY(cfg->weather_station_ip, value, sizeof(cfg->weather_station_ip));
-//             }
+            if (strcasecmp("ecoip", param) == 0)
+            {
+                STRNCPY(cfg->weather_station_ip, value, sizeof(cfg->weather_station_ip));
+            }
 
-//             if (strcasecmp("wkrn", param) == 0)
-//             {
-//                 cfg->rain_week_threshold = get_int_with_tenths_from_string(value);  
-//             }
+            if (strcasecmp("wkrn", param) == 0)
+            {
+                cfg->rain_week_threshold = get_int_with_tenths_from_string(value);  
+            }
 
-//             if (strcasecmp("dyrn", param) == 0)
-//             {
-//                 cfg->rain_day_threshold = get_int_with_tenths_from_string(value); 
-//             }
+            if (strcasecmp("dyrn", param) == 0)
+            {
+                cfg->rain_day_threshold = get_int_with_tenths_from_string(value); 
+            }
 
-//             if (strcasecmp("soilt1", param) == 0)
-//             {
-//                 sscanf(value, "%d", &cfg->soil_moisture_threshold[0]); 
-//             }                                     
+            if (strcasecmp("soilt1", param) == 0)
+            {
+                sscanf(value, "%d", &cfg->soil_moisture_threshold[0]); 
+            }                                     
     
-//             if (strcasecmp("wndt", param) == 0)
-//             {
-//                 cfg->wind_threshold = get_int_with_tenths_from_string(value);                
-//             }     
+            if (strcasecmp("wndt", param) == 0)
+            {
+                cfg->wind_threshold = get_int_with_tenths_from_string(value);                
+            }     
 
-//             if (strcasecmp("tempth", param) == 0)
-//             {
-//                 cfg->outside_temperature_threshold= get_int_with_tenths_from_string(value);                
-//             }               
-//         }
+            if (strcasecmp("tempth", param) == 0)
+            {
+                cfg->outside_temperature_threshold= get_int_with_tenths_from_string(value);                
+            }               
+        }
 
-//         i++;
-//     }
+        i++;
+    }
 
-//     // Send the next page back to the user
-//     config_changed();
-//     return "/weather.shtml";
-// }
+    // Send the next page back to the user
+    config_changed();
+    return "/weather.shtml";
+}
 
 
 
@@ -2693,7 +2693,7 @@ const char * cgi_advanced_settings(int iIndex, int iNumParams, char *pcParam[], 
  * 
  * \return nothing
  */
-const char * cgi_anemometer_settings(int iIndex, int iNumParams, char *pcParam[], char *pcValue[], WEB_SESSION_STATE_T *connection_state)
+const char * cgi_anemometer_handler(int iIndex, int iNumParams, char *pcParam[], char *pcValue[], WEB_SESSION_STATE_T *connection_state)
 {
     int i = 0;
     char *param = NULL;
@@ -2770,8 +2770,8 @@ static const MY_CGI_T application_cgi_handlers[] =
     {"/cgi_relay_test_start.shtml",           cgi_relay_test_start_handler},     
     {"/cgi_led_pattern.shtml",                cgi_led_pattern_handler},   
     {"/cgi_led_strip.shtml",                  cgi_led_strip_handler},  
-    {"/cgi_anemometer.shtml",                 cgi_anemometer_settings},  
-        
+    {"/cgi_anemometer.shtml",                 cgi_anemometer_handler},  
+    {"/cgi_ecowitt.shtml",                    cgi_ecowitt_handler},        
 };
 
 /**
