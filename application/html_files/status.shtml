@@ -65,7 +65,7 @@ body {
   <h2>Status</h2>  
   <table>
     <tr>
-      <td colspan="2"><!--#status--></td>
+      <td colspan="2"><!--#appsts--></td>
     </tr>
     <tr>
       <td colspan="2">&nbsp;</td> 
@@ -121,7 +121,7 @@ body {
       <td><!--#dogtme--></td>
     </tr> 
     <tr>
-      <td>Up time:</td>
+      <td>Up time</td>
       <td><!--#uptme--></td>
     </tr>     
     <tr>

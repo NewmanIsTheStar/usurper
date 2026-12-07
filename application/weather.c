@@ -178,8 +178,16 @@ void weather_task(void *params)
     int iNumFailedQueries = 0;    
     int delay_seconds = 0;
     int zone = 0;
+    int i, j;
 
     printf("weather_task started\n");
+
+    // fixed configuration of zone names -- at present user cannot alter zone names or disable zones
+    for(i = 0; i < 16; i++)
+    {
+        sprintf(cfg->zone_name[i], "Zone %d", j);
+        cfg->zone_enable[i] = 1;
+    }    
 
     if ((sys->personality == SPRINKLER_USURPER) || (sys->personality == SPRINKLER_CONTROLLER))
     {        
@@ -1062,7 +1070,11 @@ bool terminate_irrigation_due_to_weather (void)
     int reason_index = 0;
     int input_wind_speed = 0;
 
-    //TODO -- ignore missing measurements (e.g set to threshold if value unknown)
+    // do nothing if weather station is not enabled
+    if (!cfg->weather_station_enable)
+    {
+        return(false);
+    }
 
     if (cfg->anemometer_remote_enable)
     {
@@ -1072,6 +1084,8 @@ bool terminate_irrigation_due_to_weather (void)
     {
         input_wind_speed = app_web.wind_speed;
     }
+
+    //TODO -- ignore missing measurements (e.g set to threshold if value unknown)
 
     // convert current measurements to archaic units if necessary
     switch(sys->use_archaic_units)

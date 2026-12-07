@@ -59,6 +59,11 @@ u16_t application_ssi_handler(int iIndex, char *pcInsert, int iInsertLen, void *
                 printed = snprintf(pcInsert, iInsertLen, "/index.shtml");
             }
             break;  
+        case SSI_appsts: // appsts
+        {
+            printed = snprintf(pcInsert, iInsertLen, "%s", app_web.status_message); 
+        }  
+        break;            
         case SSI_caldr:  
         {
             printed = snprintf(pcInsert, iInsertLen, "%s", current_calendar_web_page);    

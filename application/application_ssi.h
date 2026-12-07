@@ -11,6 +11,7 @@
 
 #define APPLICATION_SSI_TAGS \
     x(redir)     \
+    x(appsts)    \
     x(caldr)     \
     x(usurped)   \
     x(temp)      \

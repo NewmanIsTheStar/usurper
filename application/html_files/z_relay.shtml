@@ -48,12 +48,13 @@ body {
 </head>
 <body>
 
-  <div class="sidenav">
+    <div class="sidenav">
     <a href="<!--#rpage-->">Relay</a>
     <a href="/weather.shtml">Weather</a>
     <a href="/moodlight.shtml">Moodlight</a>     
     <a href="/addressable_led.shtml">LED strip</a>
     <a href="/network.shtml">System</a> 
+    <a href="/app_status.shtml">Status</a>
     <p><a href="/index.shtml">&#8629</a></p>    
   </div>
 

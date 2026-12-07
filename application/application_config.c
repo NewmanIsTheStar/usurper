@@ -90,7 +90,16 @@ void appcfg_blank_to_v1(void *previous_config)
         memset(cfg->zone_gpio, -1, sizeof(cfg->zone_gpio)); 
         memset(cfg->zone_name, 0, sizeof(cfg->zone_name)); 
         memset(cfg->zone_enable, 0, sizeof(cfg->zone_enable)); 
-        memset(cfg->zone_duration, 0, sizeof(cfg->zone_duration)); 
+        for(i = 0; i < 16; i++)
+        {
+            sprintf(cfg->zone_name[i], "Zone %d", j);
+            cfg->zone_enable[i] = 1;
+
+            for (j=0; j < 7; j++)
+            {                      
+                cfg->zone_duration[i][j] = 0;
+            }
+        }        
         cfg->outside_temperature_threshold = 50; 
         cfg->anemometer_remote_enable = 0; 
         memset(cfg->anemometer_remote_ip, 0, sizeof(cfg->anemometer_remote_ip));   
