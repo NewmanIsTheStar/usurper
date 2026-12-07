@@ -100,22 +100,22 @@
         <h1 style="font-family:Lato,sans-serif; color: #070000;">Sprinkler Usurper</h1>
         <br>
         <div class="btn-group-title" style="width:100%">                   
-            <a href="/cgi_monday.shtml?day=1">   <button style="width:14.285714286%">Monday</button></a>     
-            <a href="/cgi_tuesday.shtml?day=2">  <button style="width:14.285714286%">Tuesday</button></a>     
-            <a href="/cgi_wednesday.shtml?day=3"><button style="width:14.285714286%">Wednesday</button></a>     
-            <a href="/cgi_thursday.shtml?day=4"> <button style="width:14.285714286%">Thursday</button></a>     
-            <a href="/cgi_friday.shtml?day=5">   <button style="width:14.285714286%">Friday</button></a>     
-            <a href="/cgi_saturday.shtml?day=6"> <button style="width:14.285714286%">Saturday</button></a>  
-            <a href="/cgi_sunday.shtml?day=0">   <button style="width:14.285714286%">Sunday</button></a>                
+            <a href="/cgi_day.shtml?day=1"> <button style="width:14.285714286%">Monday</button></a>     
+            <a href="/cgi_day.shtml?day=2"> <button style="width:14.285714286%">Tuesday</button></a>     
+            <a href="/cgi_day.shtml?day=3"> <button style="width:14.285714286%">Wednesday</button></a>     
+            <a href="/cgi_day.shtml?day=4"> <button style="width:14.285714286%">Thursday</button></a>     
+            <a href="/cgi_day.shtml?day=5"> <button style="width:14.285714286%">Friday</button></a>     
+            <a href="/cgi_day.shtml?day=6"> <button style="width:14.285714286%">Saturday</button></a>  
+            <a href="/cgi_day.shtml?day=0"> <button style="width:14.285714286%">Sunday</button></a>                
           </div>
           <div class="btn-group" style="width:100%">
-            <a href="/cgi_monday.shtml?day=1">   <button style="width:14.285714286%"><!--#mon--></button></a> 
-            <a href="/cgi_tuesday.shtml?day=2">  <button style="width:14.285714286%"><!--#tue--></button></a> 
-            <a href="/cgi_wednesday.shtml?day=3"><button style="width:14.285714286%"><!--#wed--></button></a> 
-            <a href="/cgi_thursday.shtml?day=4"> <button style="width:14.285714286%"><!--#thu--></button></a> 
-            <a href="/cgi_friday.shtml?day=5">   <button style="width:14.285714286%"><!--#fri--></button></a> 
-            <a href="/cgi_saturday.shtml?day=6"> <button style="width:14.285714286%"><!--#sat--></button></a> 
-            <a href="/cgi_sunday.shtml?day=0">   <button style="width:14.285714286%"><!--#sun--></button></a>             
+            <a href="/cgi_day.shtml?day=1">   <button style="width:14.285714286%"><!--#mon--></button></a> 
+            <a href="/cgi_day.shtml?day=2">  <button style="width:14.285714286%"><!--#tue--></button></a> 
+            <a href="/cgi_day.shtml?day=3"><button style="width:14.285714286%"><!--#wed--></button></a> 
+            <a href="/cgi_day.shtml?day=4"> <button style="width:14.285714286%"><!--#thu--></button></a> 
+            <a href="/cgi_day.shtml?day=5">   <button style="width:14.285714286%"><!--#fri--></button></a> 
+            <a href="/cgi_day.shtml?day=6"> <button style="width:14.285714286%"><!--#sat--></button></a> 
+            <a href="/cgi_day.shtml?day=0">   <button style="width:14.285714286%"><!--#sun--></button></a>             
           </div>  
           <div class="btn-group-minor" style="width:100%">
             <a href="/cgi_hrinc.shtml?x=1">   <button style="width:7.142857143%">+</button></a> 

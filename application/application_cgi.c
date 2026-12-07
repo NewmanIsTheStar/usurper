@@ -136,12 +136,22 @@ const char * cgi_schedule_handler(int iIndex, int iNumParams, char *pcParam[], c
  */
 const char * cgi_weekday_handler(int iIndex, int iNumParams, char *pcParam[], char *pcValue[], WEB_SESSION_STATE_T *connection_state)
 {   
-    CLIP(iIndex, 1, 7);
+    // OLD - based on sequential rows of handler table
+    // CLIP(iIndex, 1, 7);
+    // //toggle the state (assumes index 1-7 used in cgi_handlers[] for weekdays)
+    // cfg->day_schedule_enable[iIndex-1] = !cfg->day_schedule_enable[iIndex-1];
+    int day = 0;
 
-    //toggle the state (assumes index 1-7 used in cgi_handlers[] for weekdays)
-    cfg->day_schedule_enable[iIndex-1] = !cfg->day_schedule_enable[iIndex-1];
-
-    config_changed();
+    if ((iNumParams == 1) && (pcParam[0]!= NULL) && (strcasecmp("day", pcParam[0]) == 0))
+    {
+        day = pcValue[0][0] - '0';
+        
+        if ((day >=0) && (day < DAYS_IN_WEEK))
+        {
+            cfg->day_schedule_enable[day] = !cfg->day_schedule_enable[day];
+            config_changed();
+        }
+    }
 
     // Send the current page back to the user
     return(current_calendar_web_page);
@@ -2747,13 +2757,14 @@ const char * cgi_anemometer_handler(int iIndex, int iNumParams, char *pcParam[],
 static const MY_CGI_T application_cgi_handlers[] = 
 {
     {"/cgi_schedule.shtml",                   cgi_schedule_handler},
-    {"/cgi_sunday.shtml",                     cgi_weekday_handler},   //-START- days of week must be consecutive AND start at index 1
-    {"/cgi_monday.shtml",                     cgi_weekday_handler},
-    {"/cgi_tuesday.shtml",                    cgi_weekday_handler},
-    {"/cgi_wednesday.shtml",                  cgi_weekday_handler},
-    {"/cgi_thursday.shtml",                   cgi_weekday_handler},
-    {"/cgi_friday.shtml",                     cgi_weekday_handler},
-    {"/cgi_saturday.shtml",                   cgi_weekday_handler},   //-END- days of week must be consecutive 
+    // {"/cgi_sunday.shtml",                     cgi_weekday_handler},   //-START- days of week must be consecutive AND start at index 1
+    // {"/cgi_monday.shtml",                     cgi_weekday_handler},
+    // {"/cgi_tuesday.shtml",                    cgi_weekday_handler},
+    // {"/cgi_wednesday.shtml",                  cgi_weekday_handler},
+    // {"/cgi_thursday.shtml",                   cgi_weekday_handler},
+    // {"/cgi_friday.shtml",                     cgi_weekday_handler},
+    // {"/cgi_saturday.shtml",                   cgi_weekday_handler},   //-END- days of week must be consecutive 
+    {"/cgi_day.shtml",                        cgi_weekday_handler},    
     {"/cgi_durinc.shtml",                     cgi_inc_duration_handler}, 
     {"/cgi_durdec.shtml",                     cgi_dec_duration_handler},    
     {"/cgi_hrinc.shtml",                      cgi_inc_hour_handler}, 
@@ -2799,8 +2810,8 @@ void application_cgi_handler(struct fs_file *file, const char* uri, int iNumPara
             {
                 if (application_cgi_handlers[i].pfnCGIHandler)
                 {                
-                    printf("calling handler for %s\n", application_cgi_handlers[i].pcCGIName);
-                    application_cgi_handlers[i].pfnCGIHandler(0, iNumParams, pcParam, pcValue, (WEB_SESSION_STATE_T *)connection_state);
+                    //printf("calling handler for %s\n", application_cgi_handlers[i].pcCGIName);
+                    application_cgi_handlers[i].pfnCGIHandler(i, iNumParams, pcParam, pcValue, (WEB_SESSION_STATE_T *)connection_state);
                 }
                 break;
             }
