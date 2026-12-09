@@ -181,6 +181,7 @@ void weather_task(void *params)
     int i, j;
 
     printf("weather_task started\n");
+    sys->personality = SPRINKLER_CONTROLLER;    // TODO: reenable USURPER personality
 
     // fixed configuration of zone names -- at present user cannot alter zone names or disable zones
     for(i = 0; i < 16; i++)
